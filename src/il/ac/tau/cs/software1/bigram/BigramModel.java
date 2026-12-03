@@ -1,14 +1,10 @@
 package il.ac.tau.cs.software1.bigram;
 
-<<<<<<< HEAD
-=======
 /* imported BufferWriter, Buffereader, FileWriter and FileReader */
 import java.io.BufferedWriter;
 import java.io.BufferedReader;
 import java.io.FileWriter;
 import java.io.FileReader;
-
->>>>>>> b8c9bf1 (First commit)
 import java.io.IOException;
 import java.util.Locale;
 
@@ -28,30 +24,18 @@ public class BigramModel {
         mBigramCounts = buildCountsArray(fileName, mVocabulary);
     }
 
-<<<<<<< HEAD
-    ///////////////////////////////////////////////////////////////////////////
-    // Helper methods - already implemented for you. Use them!
-    ///////////////////////////////////////////////////////////////////////////
-=======
     /////////////////////////////////////////////////////////////////////////
     // Helper methods - already implemented for you. Use them!
     /////////////////////////////////////////////////////////////////////////
->>>>>>> b8c9bf1 (First commit)
 
     /*
-     * Converts a single token (a whitespace-free piece of text from the file)
-     * into the form in which it is stored in the vocabulary:
-<<<<<<< HEAD
-     *   - a token with at least one English letter  -> the token in lowercase
-     *   - a token made only of digits (an integer)  -> SOME_NUM
-     *   - anything else is not a legal word         -> null
-=======
-     * - a token with at least one English letter -> the token in lowercase
-     * - a token made only of digits (an integer) -> SOME_NUM
-     * - anything else is not a legal word -> null
->>>>>>> b8c9bf1 (First commit)
+- Converts a single token (a whitespace-free piece of text from the file)
+- into the form in which it is stored in the vocabulary:
+- - a token with at least one English letter -> the token in lowercase
+- - a token made only of digits (an integer) -> SOME_NUM
+- - anything else is not a legal word -> null
      *
-     * @pre: token != null
+- @pre: token != null
      */
     public static String normalizeWord(String token) {
         boolean hasLetter = false;
@@ -75,13 +59,10 @@ public class BigramModel {
     }
 
     /*
-     * @pre: vocabulary != null
-<<<<<<< HEAD
-=======
-     * 
->>>>>>> b8c9bf1 (First commit)
-     * @post: $ret = the index of word in vocabulary, or ELEMENT_NOT_FOUND if
-     * word is null or does not appear in it
+- @pre: vocabulary != null
+-
+- @post: $ret = the index of word in vocabulary, or ELEMENT_NOT_FOUND if
+- word is null or does not appear in it
      */
     public static int findIndex(String[] vocabulary, String word) {
         if (word == null) {
@@ -95,19 +76,6 @@ public class BigramModel {
         return ELEMENT_NOT_FOUND;
     }
 
-<<<<<<< HEAD
-    ///////////////////////////////////////////////////////////////////////////
-    // Questions 1 - 5: implement these
-    ///////////////////////////////////////////////////////////////////////////
-
-    /*
-     * @post: mVocabulary = prev(mVocabulary)
-     * @post: mBigramCounts = prev(mBigramCounts)
-     */
-    public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        // TODO: implement
-        return null;
-=======
     /////////////////////////////////////////////////////////////////////////
     // Questions 1 - 5: implement these
     /////////////////////////////////////////////////////////////////////////
@@ -119,20 +87,12 @@ public class BigramModel {
             }
         }
         return false;
->>>>>>> b8c9bf1 (First commit)
     }
 
     /*
-     * @post: mVocabulary = prev(mVocabulary)
-<<<<<<< HEAD
-     * @post: mBigramCounts = prev(mBigramCounts)
-     */
-    public int[][] buildCountsArray(String fileName, String[] vocabulary) throws IOException { // Question 2
-        // TODO: implement
-        return null;
-=======
-     * 
-     * @post: mBigramCounts = prev(mBigramCounts)
+- @post: mVocabulary = prev(mVocabulary)
+-
+- @post: mBigramCounts = prev(mBigramCounts)
      */
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
         /* MAX_VOCABULARY_SIZE */
@@ -141,7 +101,7 @@ public class BigramModel {
 
         int vocabularyLength = 0;
 
-        BufferedReader reader = new BufferedReader(new FileReader(fileName)); 
+        BufferedReader reader = new BufferedReader(new FileReader(fileName));
         String line;
 
         boolean is_at_max = false;
@@ -153,7 +113,6 @@ public class BigramModel {
                 if (!word.isEmpty() && !is_at_max) {
                     String normal_token = normalizeWord(word);
                     if (normal_token != null
-                            && !(normal_token.equals("some_num"))
                             && !(hasWord(vocabulary, normal_token))
                             && !(is_at_max)) {
                         vocabulary[vocabularyLength] = normal_token;
@@ -170,25 +129,23 @@ public class BigramModel {
 
         for (int i = 0; i < vocabularyLength; i++) {
             vocabularyCompact[i] = vocabulary[i];
-
         }
 
-        reader.close(); 
+        reader.close();
 
         return vocabularyCompact;
-
     }
 
     /*
-     * @post: mVocabulary = prev(mVocabulary)
-     * 
-     * @post: mBigramCounts = prev(mBigramCounts)
+- @post: mVocabulary = prev(mVocabulary)
+-
+- @post: mBigramCounts = prev(mBigramCounts)
      */
     public int[][] buildCountsArray(String fileName, String[] vocabulary) throws IOException { // Question 2
 
         int[][] CountsArray = new int[vocabulary.length][vocabulary.length];
 
-        BufferedReader reader = new BufferedReader(new FileReader(fileName)); 
+        BufferedReader reader = new BufferedReader(new FileReader(fileName));
         String line;
 
         while ((line = reader.readLine()) != null) {
@@ -209,60 +166,44 @@ public class BigramModel {
             }
         }
 
-        reader.close(); 
+        reader.close();
 
         return CountsArray;
->>>>>>> b8c9bf1 (First commit)
     }
 
     /*
-     * @pre: the method initModel was called (the language model is initialized)
-<<<<<<< HEAD
-     * @pre: fileName is a legal file path
-     */
-    public void saveModel(String fileName) throws IOException { // Question 3
-        // TODO: implement
-=======
-     * 
-     * @pre: fileName is a legal file path
+- @pre: the method initModel was called (the language model is initialized)
+-
+- @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
         String VocFile = fileName + VOC_FILE_SUFFIX;
         String CountsFile = fileName + COUNTS_FILE_SUFFIX;
-        BufferedWriter VocWriter = new BufferedWriter(new FileWriter(VocFile)); 
-        BufferedWriter CountsWriter = new BufferedWriter(new FileWriter(CountsFile));  
+        BufferedWriter VocWriter = new BufferedWriter(new FileWriter(VocFile));
+        BufferedWriter CountsWriter = new BufferedWriter(new FileWriter(CountsFile));
 
-                VocWriter.write(mVocabulary.length + " words\n");
+        VocWriter.write(mVocabulary.length + " words\n");
 
-                for (int i = 0; i < mVocabulary.length; i++) {
-                    VocWriter.write(i + "," + mVocabulary[i] + "\n");
-                }
-
-                for (int i1 = 0; i1 < mVocabulary.length; i1++) {
-                    for (int i2 = 0; i2 < mVocabulary.length; i2++) {
-                        if (mBigramCounts[i1][i2] != 0) {
-                            CountsWriter.write(i1 + "," + i2 + ":" + mBigramCounts[i1][i2] + "\n");
-                        }
-                    }
-                }
-
-
-            VocWriter.close(); 
-            CountsWriter.close(); 
+        for (int i = 0; i < mVocabulary.length; i++) {
+            VocWriter.write(i + "," + mVocabulary[i] + "\n");
         }
-<<<<<<< HEAD
->>>>>>> b8c9bf1 (First commit)
+
+        for (int i1 = 0; i1 < mVocabulary.length; i1++) {
+            for (int i2 = 0; i2 < mVocabulary.length; i2++) {
+                if (mBigramCounts[i1][i2] != 0) {
+                    CountsWriter.write(i1 + "," + i2 + ":" + mBigramCounts[i1][i2] + "\n");
+                }
+            }
+        }
+
+        VocWriter.close();
+        CountsWriter.close();
     }
-=======
->>>>>>> f5cb47f (Q1-5)
 
     /*
-     * @pre: fileName is a legal file path
+- @pre: fileName is a legal file path
      */
     public void loadModel(String fileName) throws IOException { // Question 4
-<<<<<<< HEAD
-        // TODO: implement
-=======
 
         String[] Vocabulary = new String[0];
         int[][] CountsArray = new int[0][0];
@@ -270,8 +211,8 @@ public class BigramModel {
         String VocFile = fileName + VOC_FILE_SUFFIX;
         String CountsFile = fileName + COUNTS_FILE_SUFFIX;
 
-        BufferedReader VocReader = new BufferedReader(new FileReader(VocFile)); 
-        BufferedReader CountsReader = new BufferedReader(new FileReader(CountsFile)); 
+        BufferedReader VocReader = new BufferedReader(new FileReader(VocFile));
+        BufferedReader CountsReader = new BufferedReader(new FileReader(CountsFile));
         String lineVoc;
         String lineCount;
 
@@ -288,7 +229,6 @@ public class BigramModel {
                 Vocabulary = new String[WordsNum];
                 time = 1;
             } /* This is the number of words! */
-
         }
 
         CountsArray = new int[Vocabulary.length][Vocabulary.length];
@@ -302,50 +242,38 @@ public class BigramModel {
             int value = Integer.parseInt(lineCount.substring(colon + 1));
 
             CountsArray[i][j] = value;
-
         }
-        
+
         VocReader.close();
-        CountsReader.close(); 
+        CountsReader.close();
 
         mVocabulary = Vocabulary;
         mBigramCounts = CountsArray;
-
->>>>>>> b8c9bf1 (First commit)
     }
 
     /*
-     * @pre: sentence is in lowercase
-<<<<<<< HEAD
-     * @pre: the method initModel was called (the language model is initialized)
-     * @pre: each two words in the sentence are separated with a single space
-     * @post: if sentence is probable, according to the model, $ret = true, else, $ret = false
-     */
-    public boolean isLegalSentence(String sentence) { // Question 5
-        // TODO: implement
-        return false;
-    }
-
-    ///////////////////////////////////////////////////////////////////////////
-    // Queries on the model - already implemented for you.
-    // They start working once Questions 1 - 2 are done.
-    ///////////////////////////////////////////////////////////////////////////
-
-    /*
-     * @pre: word is in lowercase
-     * @pre: the method initModel was called (the language model is initialized)
-     * @post: $ret = -1 if word is not in vocabulary, otherwise $ret = the index of word in vocabulary
-=======
-     * 
-     * @pre: the method initModel was called (the language model is initialized)
-     * 
-     * @pre: each two words in the sentence are separated with a single space
-     * 
-     * @post: if sentence is probable, according to the model, $ret = true, else,
-     * $ret = false
+- @pre: sentence is in lowercase
+-
+- @pre: the method initModel was called (the language model is initialized)
+-
+- @pre: each two words in the sentence are separated with a single space
+-
+- @post: if sentence is probable, according to the model, $ret = true, else,
+- $ret = false
      */
     public boolean isLegalSentence(String sentence) { // Question 5
         String[] Words = sentence.split("\\s+");
+        if (Words.length==1&&!Words[0].equals("")) {
+            String token = Words[0]; 
+
+            int TokenIndex = findIndex(mVocabulary, token); 
+
+            if (TokenIndex== ELEMENT_NOT_FOUND) 
+                {return false; }
+            else {
+                return true; 
+            }  
+        }
         for (int i = 0; i < Words.length - 1; i++) {
 
             String token1 = Words[i];
@@ -354,7 +282,7 @@ public class BigramModel {
             int TokenIndex1 = findIndex(mVocabulary, token1);
             int TokenIndex2 = findIndex(mVocabulary, token2);
 
-            if (TokenIndex1 == ELEMENT_NOT_FOUND | TokenIndex2 == ELEMENT_NOT_FOUND) {
+            if (TokenIndex1 == ELEMENT_NOT_FOUND || TokenIndex2 == ELEMENT_NOT_FOUND) {
                 return false;
             } else {
                 if (mBigramCounts[TokenIndex1][TokenIndex2] == 0) {
@@ -371,31 +299,25 @@ public class BigramModel {
     /////////////////////////////////////////////////////////////////////////
 
     /*
-     * @pre: word is in lowercase
-     * 
-     * @pre: the method initModel was called (the language model is initialized)
-     * 
-     * @post: $ret = -1 if word is not in vocabulary, otherwise $ret = the index of
-     * word in vocabulary
->>>>>>> b8c9bf1 (First commit)
+- @pre: word is in lowercase
+-
+- @pre: the method initModel was called (the language model is initialized)
+-
+- @post: $ret = -1 if word is not in vocabulary, otherwise $ret = the index of
+- word in vocabulary
      */
     public int getWordIndex(String word) {
         return findIndex(mVocabulary, word);
     }
 
     /*
-     * @pre: word1, word2 are in lowercase
-<<<<<<< HEAD
-     * @pre: the method initModel was called (the language model is initialized)
-     * @post: $ret = the count for the bigram <word1, word2>. if one of the words does not
-=======
-     * 
-     * @pre: the method initModel was called (the language model is initialized)
-     * 
-     * @post: $ret = the count for the bigram <word1, word2>. if one of the words
-     * does not
->>>>>>> b8c9bf1 (First commit)
-     * exist in the vocabulary, $ret = 0
+- @pre: word1, word2 are in lowercase
+-
+- @pre: the method initModel was called (the language model is initialized)
+-
+- @post: $ret = the count for the bigram <word1, word2>. if one of the words
+- does not
+- exist in the vocabulary, $ret = 0
      */
     public int getBigramCount(String word1, String word2) {
         int index1 = getWordIndex(word1);
@@ -407,18 +329,13 @@ public class BigramModel {
     }
 
     /*
-     * @pre: word is in lowercase, and is in mVocabulary
-<<<<<<< HEAD
-     * @pre: the method initModel was called (the language model is initialized)
-     * @post: $ret = the word with the lowest vocabulary index that appears most frequently after word
-=======
-     * 
-     * @pre: the method initModel was called (the language model is initialized)
-     * 
-     * @post: $ret = the word with the lowest vocabulary index that appears most
-     * frequently after word
->>>>>>> b8c9bf1 (First commit)
-     * (if a bigram starting with word was never seen, $ret will be null)
+- @pre: word is in lowercase, and is in mVocabulary
+-
+- @pre: the method initModel was called (the language model is initialized)
+-
+- @post: $ret = the word with the lowest vocabulary index that appears most
+- frequently after word
+- (if a bigram starting with word was never seen, $ret will be null)
      */
     public String getMostFrequentProceeding(String word) {
         int[] row = mBigramCounts[getWordIndex(word)];
@@ -432,14 +349,10 @@ public class BigramModel {
     }
 
     /*
-     * @pre: arr1.length = arr2.length
-<<<<<<< HEAD
-     * @post: if arr1 or arr2 are only filled with zeros, $ret = -1, otherwise calculates CosineSim
-=======
-     * 
-     * @post: if arr1 or arr2 are only filled with zeros, $ret = -1, otherwise
-     * calculates CosineSim
->>>>>>> b8c9bf1 (First commit)
+- @pre: arr1.length = arr2.length
+-
+- @post: if arr1 or arr2 are only filled with zeros, $ret = -1, otherwise
+- calculates CosineSim
      */
     public static double calcCosineSim(int[] arr1, int[] arr2) {
         double dot = 0;
@@ -457,18 +370,13 @@ public class BigramModel {
     }
 
     /*
-     * @pre: word is in vocabulary
-<<<<<<< HEAD
-     * @pre: the method initModel was called (the language model is initialized)
-     * @post: $ret = w implies that w is the word with the largest cosineSimilarity(vector for word, vector for w)
-=======
-     * 
-     * @pre: the method initModel was called (the language model is initialized)
-     * 
-     * @post: $ret = w implies that w is the word with the largest
-     * cosineSimilarity(vector for word, vector for w)
->>>>>>> b8c9bf1 (First commit)
-     * among all the other words in vocabulary (the lowest index wins a tie)
+- @pre: word is in vocabulary
+-
+- @pre: the method initModel was called (the language model is initialized)
+-
+- @post: $ret = w implies that w is the word with the largest
+- cosineSimilarity(vector for word, vector for w)
+- among all the other words in vocabulary (the lowest index wins a tie)
      */
     public String getClosestWord(String word) {
         int wordIndex = getWordIndex(word);
@@ -487,8 +395,4 @@ public class BigramModel {
         // A vocabulary with a single word: the closest word is the word itself
         return best == ELEMENT_NOT_FOUND ? word : mVocabulary[best];
     }
-<<<<<<< HEAD
-=======
-
->>>>>>> b8c9bf1 (First commit)
 }
