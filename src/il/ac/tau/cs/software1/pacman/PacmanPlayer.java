@@ -9,6 +9,8 @@ import il.ac.tau.cs.software1.math.Vector2;
 public class PacmanPlayer extends PacmanGameObject {
 		
 	protected int score = 0;
+
+	// private 
 	
 	// TODO (Question 9): add a private field of type InventoryComponent, and initialize it
 	

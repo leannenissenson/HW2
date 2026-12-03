@@ -141,26 +141,25 @@ public class BigramModel {
 
         int vocabularyLength = 0;
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
-            String line;
+        BufferedReader reader = new BufferedReader(new FileReader(fileName)); 
+        String line;
 
-            boolean is_at_max = false;
+        boolean is_at_max = false;
 
-            while ((line = reader.readLine()) != null && !is_at_max) {
-                String[] words = line.trim().split("\\s+");
+        while ((line = reader.readLine()) != null && !is_at_max) {
+            String[] words = line.trim().split("\\s+");
 
-                for (String word : words) {
-                    if (!word.isEmpty() && !is_at_max) {
-                        String normal_token = normalizeWord(word);
-                        if (normal_token != null
-                                && !(normal_token.equals("some_num"))
-                                && !(hasWord(vocabulary, normal_token))
-                                && !(is_at_max)) {
-                            vocabulary[vocabularyLength] = normal_token;
-                            vocabularyLength++;
-                            if (vocabularyLength >= MAX_VOCABULARY_SIZE) {
-                                is_at_max = true;
-                            }
+            for (String word : words) {
+                if (!word.isEmpty() && !is_at_max) {
+                    String normal_token = normalizeWord(word);
+                    if (normal_token != null
+                            && !(normal_token.equals("some_num"))
+                            && !(hasWord(vocabulary, normal_token))
+                            && !(is_at_max)) {
+                        vocabulary[vocabularyLength] = normal_token;
+                        vocabularyLength++;
+                        if (vocabularyLength >= MAX_VOCABULARY_SIZE) {
+                            is_at_max = true;
                         }
                     }
                 }
@@ -173,6 +172,8 @@ public class BigramModel {
             vocabularyCompact[i] = vocabulary[i];
 
         }
+
+        reader.close(); 
 
         return vocabularyCompact;
 
@@ -187,27 +188,28 @@ public class BigramModel {
 
         int[][] CountsArray = new int[vocabulary.length][vocabulary.length];
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
-            String line;
+        BufferedReader reader = new BufferedReader(new FileReader(fileName)); 
+        String line;
 
-            while ((line = reader.readLine()) != null) {
-                String[] words = line.trim().split("\\s+");
+        while ((line = reader.readLine()) != null) {
+            String[] words = line.trim().split("\\s+");
 
-                for (int i = 0; i < words.length - 1; i++) {
-                    if (!words[i].isEmpty()) {
-                        String token1 = normalizeWord(words[i]);
-                        String token2 = normalizeWord(words[i + 1]);
+            for (int i = 0; i < words.length - 1; i++) {
+                if (!words[i].isEmpty()) {
+                    String token1 = normalizeWord(words[i]);
+                    String token2 = normalizeWord(words[i + 1]);
 
-                        int TokenIndex1 = findIndex(vocabulary, token1);
-                        int TokenIndex2 = findIndex(vocabulary, token2);
+                    int TokenIndex1 = findIndex(vocabulary, token1);
+                    int TokenIndex2 = findIndex(vocabulary, token2);
 
-                        if (TokenIndex1 != ELEMENT_NOT_FOUND && TokenIndex2 != ELEMENT_NOT_FOUND) {
-                            CountsArray[TokenIndex1][TokenIndex2] = CountsArray[TokenIndex1][TokenIndex2] + 1;
-                        }
+                    if (TokenIndex1 != ELEMENT_NOT_FOUND && TokenIndex2 != ELEMENT_NOT_FOUND) {
+                        CountsArray[TokenIndex1][TokenIndex2] = CountsArray[TokenIndex1][TokenIndex2] + 1;
                     }
                 }
             }
         }
+
+        reader.close(); 
 
         return CountsArray;
 >>>>>>> b8c9bf1 (First commit)
@@ -227,8 +229,8 @@ public class BigramModel {
     public void saveModel(String fileName) throws IOException { // Question 3
         String VocFile = fileName + VOC_FILE_SUFFIX;
         String CountsFile = fileName + COUNTS_FILE_SUFFIX;
-        try (BufferedWriter VocWriter = new BufferedWriter(new FileWriter(VocFile))) {
-            try (BufferedWriter CountsWriter = new BufferedWriter(new FileWriter(CountsFile))) {
+        BufferedWriter VocWriter = new BufferedWriter(new FileWriter(VocFile)); 
+        BufferedWriter CountsWriter = new BufferedWriter(new FileWriter(CountsFile));  
 
                 VocWriter.write(mVocabulary.length + " words\n");
 
@@ -244,10 +246,15 @@ public class BigramModel {
                     }
                 }
 
-            }
+
+            VocWriter.close(); 
+            CountsWriter.close(); 
         }
+<<<<<<< HEAD
 >>>>>>> b8c9bf1 (First commit)
     }
+=======
+>>>>>>> f5cb47f (Q1-5)
 
     /*
      * @pre: fileName is a legal file path
@@ -263,42 +270,43 @@ public class BigramModel {
         String VocFile = fileName + VOC_FILE_SUFFIX;
         String CountsFile = fileName + COUNTS_FILE_SUFFIX;
 
-        try (BufferedReader VocReader = new BufferedReader(new FileReader(VocFile))) {
-            try (BufferedReader CountsReader = new BufferedReader(new FileReader(CountsFile))) {
-                String lineVoc;
-                String lineCount;
+        BufferedReader VocReader = new BufferedReader(new FileReader(VocFile)); 
+        BufferedReader CountsReader = new BufferedReader(new FileReader(CountsFile)); 
+        String lineVoc;
+        String lineCount;
 
-                int time = 0;
-                while ((lineVoc = VocReader.readLine()) != null) {
-                    if (time != 0) {
-                        int comma = lineVoc.indexOf(",");
-                        int index = Integer.parseInt(lineVoc.substring(0, comma));
-                        String word = lineVoc.substring(comma + 1);
-                        Vocabulary[index] = word;
-                    } else {
-                        int _words = lineVoc.indexOf(" words");
-                        int WordsNum = Integer.parseInt(lineVoc.substring(0, _words));
-                        Vocabulary = new String[WordsNum];
-                        time = 1;
-                    } /* This is the number of words! */
+        int time = 0;
+        while ((lineVoc = VocReader.readLine()) != null) {
+            if (time != 0) {
+                int comma = lineVoc.indexOf(",");
+                int index = Integer.parseInt(lineVoc.substring(0, comma));
+                String word = lineVoc.substring(comma + 1);
+                Vocabulary[index] = word;
+            } else {
+                int _words = lineVoc.indexOf(" words");
+                int WordsNum = Integer.parseInt(lineVoc.substring(0, _words));
+                Vocabulary = new String[WordsNum];
+                time = 1;
+            } /* This is the number of words! */
 
-                }
-
-                CountsArray = new int[Vocabulary.length][Vocabulary.length];
-                while ((lineCount = CountsReader.readLine()) != null) {
-                    int comma = lineCount.indexOf(",");
-                    int colon = lineCount.indexOf(":");
-
-                    int i = Integer.parseInt(lineCount.substring(0, comma));
-                    int j = Integer.parseInt(lineCount.substring(comma + 1, colon));
-
-                    int value = Integer.parseInt(lineCount.substring(colon + 1));
-
-                    CountsArray[i][j] = value;
-
-                }
-            }
         }
+
+        CountsArray = new int[Vocabulary.length][Vocabulary.length];
+        while ((lineCount = CountsReader.readLine()) != null) {
+            int comma = lineCount.indexOf(",");
+            int colon = lineCount.indexOf(":");
+
+            int i = Integer.parseInt(lineCount.substring(0, comma));
+            int j = Integer.parseInt(lineCount.substring(comma + 1, colon));
+
+            int value = Integer.parseInt(lineCount.substring(colon + 1));
+
+            CountsArray[i][j] = value;
+
+        }
+        
+        VocReader.close();
+        CountsReader.close(); 
 
         mVocabulary = Vocabulary;
         mBigramCounts = CountsArray;
